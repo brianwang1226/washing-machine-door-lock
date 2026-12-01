@@ -30,6 +30,15 @@ if ([...line].length < 1 || [...line].length > 280) {
   throw new Error(`entry text is ${[...line].length} characters, must be 1-280`);
 }
 
+// Brief-compliance guard: the line must stay in the machine's voice —
+// it must name the locked door and the button the owner keeps pressing,
+// and the 13th press must be the imagined negotiation.
+for (const token of ["door", "button", "13th"]) {
+  if (!line.includes(token)) {
+    throw new Error(`entry text is missing required token: ${token}`);
+  }
+}
+
 const outDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
 mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, "entry.txt"), line, "utf8");
